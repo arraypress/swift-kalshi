@@ -60,12 +60,11 @@ public struct KalshiMarket: Sendable, Codable, Equatable, Identifiable {
     /// Whether the question has been decided.
     public var isSettled: Bool { result == "yes" || result == "no" }
 
-    /// The answer's name: the Yes subtitle when it says something the title
-    /// does not, else the title.
+    /// The answer's name — the Yes subtitle ("Hike 25bps") — else the title.
+    /// On a single-market event the subtitle can be a bare word ("Mars"), so
+    /// show the title there; the market cannot tell which kind it is in.
     public var label: String {
-        if let yesSubtitle, !yesSubtitle.isEmpty, !title.localizedCaseInsensitiveContains(yesSubtitle) {
-            return yesSubtitle
-        }
+        if let yesSubtitle, !yesSubtitle.isEmpty { return yesSubtitle }
         return title
     }
 

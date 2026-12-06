@@ -144,8 +144,8 @@ final class KalshiTests: XCTestCase {
         XCTAssertEqual(market.volume24h, 310)
         XCTAssertEqual(market.openInterest, 90_211)
         XCTAssertEqual(market.status, "active")
-        XCTAssertEqual(market.label, "Will Elon Musk visit Mars before Aug 1, 2099?",
-                       "'Mars' is already in the title, so the title is the label")
+        XCTAssertEqual(market.label, "Mars", "the subtitle, even when bare: the caller knows the context")
+        XCTAssertEqual(KalshiMarket(ticker: "A", title: "Will it rain?").label, "Will it rain?")
     }
 
     // MARK: Odds
